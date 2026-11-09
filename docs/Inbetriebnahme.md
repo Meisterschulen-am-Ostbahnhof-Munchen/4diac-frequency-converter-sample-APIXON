@@ -30,6 +30,16 @@ erwarten, die Zwischenkreisspannung liegt im Leerlauf bei etwa 540–560 V.
 - ALLNET-Switch: PE-Anschluss kurz auf die PE-Schiene / Montageplatte legen.
 - Ergebnis 2026-11-03: Abschluss an beiden Enden (60 Ω gemessen) + Signalmasse auf COM →
   Motor läuft mit 25 Hz lange ohne Er47.
+- Gateway-Vergleich 2026-11-09, Motor 80 Hz mit Richtungswechseln, Mitlesetest (nur lesend, alle 2 s):
+
+  | Gerät | Firmware | Ergebnis |
+  |---|---|---|
+  | 1 (altes, am 2026-11-02 ausgefallen) | V1.523 | 2026-11-09 mehrfach erneut: Ausfall nach ca. 20–30 s bzw. sofort (Mitlesetest: ab 18:39:00 keine TCP-Verbindung mehr, Er47.2; weitere Versuche: keine einzige Abfrage erfolgreich, Gerät hängt komplett, nur noch POWER-LED an, LINK/ACT und Rest aus), trotz verbesserter Verdrahtung → **defekt, aussortiert** |
+  | 2 (neu) | V1.452 | 8 min: 238 Abfragen, 0 Lesefehler, kein Fehler, 4 Richtungswechsel 0 ↔ 80 Hz |
+  | 3 (neu) | V1.452 | ca. 80 s: 0 Lesefehler, kein Fehler (Test abgebrochen für Tausch). Wieder eingebaut 18:43: zunächst ~2 min nicht erreichbar (18:44:45–18:46:33, Ursache offen), nach Quittieren ab 18:46:37 ca. 3,5 min 0 Lesefehler, 80 Hz mit Richtungswechseln |
+  | 4 (neu, anderes Modell: **RS485 TO POE ETH (B)**, nur RS485, größeres Gehäuse) | V1.523 | ca. 2,5 min 80 Hz mit Richtungswechsel: 0 Lesefehler, kein Fehler |
+
+  Geräte 1–3 sind Modell RS232/485/422 TO POE ETH (B).
 
 ## 2. Parameter am H300
 
@@ -76,6 +86,10 @@ Werks-IP ist laut Waveshare-Wiki `192.168.1.200`. Weboberfläche oder VirCom:
 | RS232/485/422 Conflict Time Gap | 5 ms | Werkswert |
 | No-Data-Restart | **Disable** | Sonst Neustart des Gateways, wenn > 300 s nicht gepollt wird (z. B. beim Deploy) |
 | Destination IP/Port, Reconnect-time | egal | gelten nur im Client-Modus |
+
+**Ersatz-Gateway (geliefert bis 2026-11-09): Firmware V1.452**, also älter als das alte Gerät (V1.523).
+Gleich einstellen wie oben, besonders prüfen: Port nach Umstellen auf Modbus TCP (4196 oder 502?),
+ob es das Feld „Instruction Time out“ und „No-Data-Restart“ in dieser Firmware gibt.
 
 Schnelltest vom PC: `python tools/h300_modbus_test.py 192.168.1.200 4196 1 tcp` (liest nur). Alternativ mit `mbpoll` oder Modbus Poll: Holding Register **36864** (= 9000H) lesen, Slave 1. Im Stillstand kommt 0 zurück, im Lauf die Frequenz × 100.
 
