@@ -58,6 +58,7 @@
     <Required SymbolicName="logiBUS_utils" Version="3.0.0"/>
     <Required SymbolicName="logiBUS_utils_adapter" Version="3.0.0"/>
     <Required SymbolicName="logiBUS_version" Version="3.0.0"/>
+    <Required SymbolicName="modbus" Version="3.0.0"/>
     <Required SymbolicName="net" Version="3.0.0"/>
     <Required SymbolicName="net_adapter" Version="3.0.0"/>
     <Required SymbolicName="opcua" Version="3.0.0"/>
